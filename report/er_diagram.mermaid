@@ -1,0 +1,45 @@
+erDiagram
+    banks ||--o{ quarterly_financials : "has many"
+    banks ||--o{ labels : "has many"
+    quarterly_financials }o--|| macro_indicators : "corresponds to"
+
+    banks {
+        INTEGER bank_id PK
+        TEXT name
+        TEXT ticker
+        TEXT bank_type
+        TEXT hq_state
+        INTEGER failed_flag
+        TEXT failure_date
+    }
+    
+    quarterly_financials {
+        INTEGER bank_id FK
+        TEXT quarter
+        REAL total_assets
+        REAL total_deposits
+        REAL total_loans
+        REAL tier1_capital_ratio
+        REAL roe
+        REAL roa
+        REAL nim
+        REAL npl_ratio
+        REAL efficiency_ratio
+        REAL htm_securities
+        REAL afs_securities
+        REAL uninsured_deposit_pct
+    }
+    
+    macro_indicators {
+        TEXT quarter PK
+        REAL fed_funds_rate
+        REAL treasury_10yr_yield
+        REAL gdp_growth
+    }
+    
+    labels {
+        INTEGER bank_id FK
+        TEXT quarter
+        INTEGER distress_flag
+        TEXT distress_date
+    }

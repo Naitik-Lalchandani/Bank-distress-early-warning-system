@@ -1,0 +1,22 @@
+--- Empirical Evaluation of Isolation Forest ---
+Total Quarters Evaluated: 172
+Total Distressed Quarters: 5
+Overall ROC-AUC: 0.830
+
+Top-K Recall (Business Value Metric):
+If we investigate the top 5% most anomalous quarters (8 quarters), we catch 2/5 failures (40.0%).
+If we investigate the top 10% most anomalous quarters (17 quarters), we catch 2/5 failures (40.0%).
+If we investigate the top 20% most anomalous quarters (34 quarters), we catch 3/5 failures (60.0%).
+
+--- Detailed look at the 5 distressed quarters ---
+Ticker  Quarter  Percentile Rank  Anomaly Score
+SBNY    2022Q4   0.994            0.635
+FRCB    2023Q1   0.965            0.568
+SIVBQ   2022Q3   0.889            0.486
+SBNY    2022Q3   0.773            0.453
+FRCB    2022Q4   0.494            0.386
+
+--- Supervised Model Failure ---
+Random Forest (Leave-One-Bank-Out CV)
+ROC-AUC: 0.265
+The supervised model completely failed to generalize out-of-sample due to extreme class imbalance (only 5 positive labels) and was abandoned in favor of the unsupervised Isolation Forest.
